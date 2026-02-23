@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VC Associate Training</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>VC Training</h1>
+                <p class="subtitle">Associate Simulation</p>
+            </div>
+            
+            <nav class="nav">
+                <div class="nav-section">
+                    <h3 class="nav-header" data-module="thesis">
+                        <span class="nav-icon">📊</span>
+                        Thesis Development
+                        <span class="progress-badge" id="thesis-progress">0/6</span>
+                    </h3>
+                    <ul class="nav-list" id="thesis-nav"></ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3 class="nav-header" data-module="board">
+                        <span class="nav-icon">🏛️</span>
+                        Board Participation
+                        <span class="progress-badge" id="board-progress">0/6</span>
+                    </h3>
+                    <ul class="nav-list" id="board-nav"></ul>
+                </div>
+                
+                <div class="nav-section">
+                    <h3 class="nav-header" data-module="network">
+                        <span class="nav-icon">🤝</span>
+                        Founder Network
+                        <span class="progress-badge" id="network-progress">0/5</span>
+                    </h3>
+                    <ul class="nav-list" id="network-nav"></ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn-secondary" onclick="exportProgress()">Export Progress</button>
+                <button class="btn-secondary" onclick="resetProgress()">Reset All</button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="content">
+            <div id="welcome-screen" class="welcome">
+                <h2>Welcome to VC Associate Training</h2>
+                <p>This simulation builds three core skills:</p>
+                
+                <div class="skill-cards">
+                    <div class="skill-card" onclick="startModule('thesis')">
+                        <span class="skill-icon">📊</span>
+                        <h3>Thesis Development</h3>
+                        <p>Develop market intuition and quickly evaluate companies</p>
+                        <span class="start-link">Start with thesis worksheet →</span>
+                    </div>
+                    
+                    <div class="skill-card" onclick="startModule('board')">
+                        <span class="skill-icon">🏛️</span>
+                        <h3>Board Participation</h3>
+                        <p>Practice decision-focused board work</p>
+                        <span class="start-link">Review portfolio companies →</span>
+                    </div>
+                    
+                    <div class="skill-card" onclick="startModule('network')">
+                        <span class="skill-icon">🤝</span>
+                        <h3>Founder Network</h3>
+                        <p>Build relationships through helpfulness</p>
+                        <span class="start-link">Meet founder personas →</span>
+                    </div>
+                </div>
+                
+                <div class="recommended-path">
+                    <h3>Recommended Path</h3>
+                    <p>Start with <strong>Thesis Development</strong> → then <strong>Board</strong> → then <strong>Network</strong></p>
+                </div>
+            </div>
+            
+            <div id="exercise-screen" class="exercise" style="display: none;">
+                <header class="exercise-header">
+                    <div class="breadcrumb" id="breadcrumb"></div>
+                    <div class="exercise-nav">
+                        <button class="btn-nav" id="prev-btn" onclick="navigatePrev()">← Previous</button>
+                        <button class="btn-nav" id="next-btn" onclick="navigateNext()">Next →</button>
+                    </div>
+                </header>
+                
+                <article class="exercise-content" id="exercise-content">
+                    <!-- Exercise content loaded here -->
+                </article>
+                
+                <footer class="exercise-footer">
+                    <div class="completion-status">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="mark-complete" onchange="toggleComplete()">
+                            <span>Mark as complete</span>
+                        </label>
+                    </div>
+                    <div class="save-status" id="save-status">All changes saved</div>
+                </footer>
+            </div>
+        </main>
+    </div>
+    
+    <script src="curriculum.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
